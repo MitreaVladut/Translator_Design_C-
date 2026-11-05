@@ -42,6 +42,7 @@
                 </executions>
                 <configuration>
                     <visitor>true</visitor>
+                    <listener>true</listener>
                 </configuration>
             </plugin>
 

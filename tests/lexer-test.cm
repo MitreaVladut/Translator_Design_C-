@@ -1,5 +1,22 @@
-int x;
+/* comments should be skipped */
+
+int count;
+int values[10];
+
 void main(void) {
-    x = 123 + 45;
+    int number;
+    number = 123 + 45 - 6 * 7 / 2;
+
+    if (number <= 100) {
+        count = number;
+    } else {
+        count = number >= 101;
+    }
+
+    while (count != 0) {
+        count = count - 1;
+    }
+
+    values[0] = count;
     return;
 }
