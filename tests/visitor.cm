@@ -1,0 +1,17 @@
+int count;
+
+void main(void) {
+    int number;
+
+    number = 10;
+
+    if (number > 5) {
+        count = number;
+    }
+
+    while (count != 0) {
+        count = count - 1;
+    }
+
+    return;
+}
