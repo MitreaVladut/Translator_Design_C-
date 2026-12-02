@@ -1,6 +1,7 @@
 
 import org.antlr.v4.runtime.*;
 import java.nio.file.*;
+import org.antlr.v4.runtime.tree.ParseTreeWalker;
 
 public class Main {
 
@@ -26,7 +27,7 @@ public class Main {
 
         tokens.fill();
 
-        Vocabulary vocabulary = lexer.getVocabulary();
+        /*Vocabulary vocabulary = lexer.getVocabulary();
 
         for (Token token : tokens.getTokens()) {
             System.out.printf(
@@ -36,7 +37,7 @@ public class Main {
                     token.getLine(),
                     token.getCharPositionInLine()
             );
-        }
+        }*/
 
         // Syntax analys    is
         CMinusParser parser = new CMinusParser(tokens);
@@ -60,7 +61,36 @@ public class Main {
             }
         });
 
-        parser.program();
+        parser.setBuildParseTree(true);
+        CMinusParser.ProgramContext tree = parser.program();
+
+
+        if (parser.getNumberOfSyntaxErrors() == 0) {
+
+            System.out.println("Parsing completed successfully!");
+
+            // AST generation
+            System.out.println("\n========== ABSTRACT SYNTAX TREE ==========");
+            ASTBuilder astBuilder = new ASTBuilder();
+            ASTNode ast = astBuilder.visit(tree);
+            ast.print();
+
+            /*// Visitor
+            System.out.println("\n========== VISITOR ==========");
+            CMinusVisitorImpl visitor = new CMinusVisitorImpl();
+            visitor.visit(tree);
+
+            // Listener
+            System.out.println("\n========== LISTENER ==========");
+            CMinusListenerImpl listener = new CMinusListenerImpl();
+            ParseTreeWalker.DEFAULT.walk(listener, tree);*/
+
+        } else {
+            System.out.println("Parsing failed.");
+        }
+
+        System.out.println("Parse tree:");
+        System.out.println(tree.toStringTree(parser));
 
         if (parser.getNumberOfSyntaxErrors() == 0) {
             System.out.println("Parsing completed successfully!");
