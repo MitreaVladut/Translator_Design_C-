@@ -1,0 +1,15 @@
+void helper(void) {
+    return 5;
+}
+
+int foo(int a) {
+    return;
+}
+
+void main(void) {
+    int x;
+    int x;
+    y = 10;
+    x = helper();
+    x = foo(1, 2);
+}
