@@ -75,6 +75,23 @@ public class Main {
             ASTNode ast = astBuilder.visit(tree);
             ast.print();
 
+            // Semantic analysis
+            System.out.println("\n========== SEMANTIC ANALYSIS ==========");
+            SemanticAnalyzer semanticAnalyzer = new SemanticAnalyzer();
+            java.util.List<String> semanticErrors = semanticAnalyzer.analyze(ast);
+            if (semanticErrors.isEmpty()) {
+                System.out.println("Semantic analysis passed with no errors.");
+
+                // Code generation
+                System.out.println("\n========== CODE GENERATION (x86) ==========");
+                X86CodeGenerator codeGenerator = new X86CodeGenerator();
+                System.out.println(codeGenerator.generate(ast));
+            } else {
+                for (String err : semanticErrors) {
+                    System.err.println(err);
+                }
+            }
+
             /*// Visitor
             System.out.println("\n========== VISITOR ==========");
             CMinusVisitorImpl visitor = new CMinusVisitorImpl();
